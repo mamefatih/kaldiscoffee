@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaldi's Coffee Ethiopia — Timeless Craftsmanship</title>
+  <link rel="icon" type="image/x-icon" href="/images.jfif">  
+  
+
+  <!-- Premium Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM & VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-white: #FFFFFF;
+      --bg-beige: #F7F4EF;
+      --text-brown: #5B3A29;
+      --border-soft: #E2DBD0;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-white);
+      color: var(--text-brown);
+      font-family: var(--font-sans);
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* Prevent body scroll when mobile menu is open */
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    ::selection {
+      background-color: var(--bg-beige);
+      color: var(--text-brown);
+    }
+
+    /* --- SCROLL PROGRESS BAR --- */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      background-color: var(--text-brown);
+      width: 0%;
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* --- TYPOGRAPHY & UTILITIES --- */
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      font-weight: 600;
+      opacity: 0.7;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background-color: var(--text-brown);
+      color: var(--bg-white);
+      padding: 1.25rem 2.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-weight: 500;
+      border: 1px solid var(--text-brown);
+      cursor: pointer;
+      transition: all 0.5s var(--ease-out-expo);
+      position: relative;
+      overflow: hidden;
+      width: fit-content;
+    }
+
+    .btn:hover {
+      background-color: transparent;
+      color: var(--text-brown);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* --- ANIMATION CLASS --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s var(--ease-out-expo), transform 1s var(--ease-out-expo);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       2. NAVIGATION
+       ========================================================================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 900;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(91, 58, 41, 0.08);
+      transition: all 0.4s ease;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      z-index: 910;
+    }
+
+    /* Desktop Nav */
+    .desktop-nav {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .desktop-nav a {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-weight: 500;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .desktop-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 1px;
+      background-color: var(--text-brown);
+      transition: width 0.4s var(--ease-out-expo);
+    }
+
+    .desktop-nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Hamburger Button (Mobile/Tablet) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-around;
+      width: 28px;
+      height: 20px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 910;
+    }
+
+    .hamburger span {
+      width: 100%;
+      height: 2px;
+      background-color: var(--text-brown);
+      transition: all 0.3s ease;
+      transform-origin: 1px;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: rotate(-45deg);
+    }
+
+    /* Mobile Navigation Drawer */
+    .mobile-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background-color: var(--bg-beige);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      z-index: 899;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .mobile-nav.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-nav a {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding-top: 140px;
+      padding-bottom: 60px;
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 5vw, 4.8rem);
+      margin: 1rem 0 1.5rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      opacity: 0.85;
+      max-width: 500px;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    .hero-image-container {
+      position: relative;
+      width: 100%;
+      height: 480px;
+      background-color: var(--bg-beige);
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(91, 58, 41, 0.08);
+      border-radius: 2px;
+    }
+
+    .hero-image-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(20%);
+      transition: transform 1.5s var(--ease-out-expo), filter 1.5s var(--ease-out-expo);
+    }
+
+    .hero-image-container:hover img {
+      transform: scale(1.04);
+      filter: grayscale(0%);
+    }
+
+    canvas#steam-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       4. ABOUT & HERITAGE
+       ========================================================================== */
+    .about-section {
+      background-color: var(--bg-beige);
+      padding: 6rem 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 3.5rem;
+    }
+
+    .about-heading h2 {
+      font-size: clamp(2rem, 3.5vw, 3.4rem);
+      margin-top: 0.5rem;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.85;
+      line-height: 1.7;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(91, 58, 41, 0.15);
+    }
+
+    .stat-number {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3vw, 3rem);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      opacity: 0.6;
+      margin-top: 0.25rem;
+    }
+
+    /* ==========================================================================
+       5. ETHIOPIAN COFFEE CEREMONY
+       ========================================================================== */
+    .ceremony-section {
+      padding: 6rem 0;
+      background-color: var(--bg-white);
+    }
+
+    .ceremony-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 3.5rem auto;
+    }
+
+    .ceremony-header h2 {
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+    }
+
+    .ceremony-interactive {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .ceremony-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .step-card {
+      padding: 1.5rem 1.75rem;
+      border: 1px solid var(--border-soft);
+      cursor: pointer;
+      transition: all 0.4s var(--ease-out-expo);
+      background-color: var(--bg-white);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .step-card.active {
+      background-color: var(--bg-beige);
+      border-color: var(--text-brown);
+      transform: translateX(8px);
+    }
+
+    .step-number {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      opacity: 0.5;
+      margin-bottom: 0.25rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      line-height: 1.5;
+    }
+
+    .ceremony-display {
+      position: relative;
+      height: 420px;
+      background-color: var(--bg-beige);
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .ceremony-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+      transform: scale(1.04);
+    }
+
+    .ceremony-img.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* ==========================================================================
+       6. BRANCHES & MAP LOOKUP
+       ========================================================================== */
+    .branches-section {
+      background-color: var(--bg-beige);
+      padding: 6rem 0;
+    }
+
+    .branches-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .search-filter-box {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .search-input {
+      padding: 0.85rem 1.25rem;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      font-family: var(--font-sans);
+      color: var(--text-brown);
+      font-size: 0.85rem;
+      outline: none;
+      flex: 1 1 220px;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+
+    .filter-buttons-wrapper {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.85rem 1.25rem;
+      background-color: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-brown);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .filter-btn.active {
+      background-color: var(--text-brown);
+      color: var(--bg-white);
+      border-color: var(--text-brown);
+    }
+
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .branch-card {
+      background-color: var(--bg-white);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(91, 58, 41, 0.05);
+      transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+    }
+
+    .branch-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(91, 58, 41, 0.06);
+    }
+
+    .branch-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.25rem;
+      gap: 1rem;
+    }
+
+    .branch-tag {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      background-color: var(--bg-beige);
+      padding: 0.35rem 0.65rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .branch-info p {
+      font-size: 0.9rem;
+      margin-bottom: 0.6rem;
+      opacity: 0.8;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       7. ATMOSPHERE GALLERY
+       ========================================================================== */
+    .gallery-section {
+      padding: 6rem 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .gallery-item {
+      aspect-ratio: 3/4;
+      background-color: var(--bg-beige);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(80%);
+      transition: all 0.8s var(--ease-out-expo);
+    }
+
+    .gallery-item:hover img {
+      filter: grayscale(0%);
+      transform: scale(1.04);
+    }
+
+    /* ==========================================================================
+       8. VIP HOSPITALITY CONTACT
+       ========================================================================== */
+    .contact-section {
+      background-color: var(--bg-beige);
+      padding: 6rem 0;
+    }
+
+    .contact-card-container {
+      background-color: var(--bg-white);
+      padding: 4rem;
+      box-shadow: 0 20px 50px rgba(91, 58, 41, 0.04);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .contact-direct-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .direct-link-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .direct-link-item span {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      opacity: 0.5;
+      margin-bottom: 0.25rem;
+    }
+
+    .direct-link-item a {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+      transition: opacity 0.3s ease;
+      word-break: break-word;
+    }
+
+    .direct-link-item a:hover {
+      opacity: 0.6;
+    }
+
+    .hq-badge {
+      border-left: 2px solid var(--text-brown);
+      padding-left: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    /* ==========================================================================
+       9. FOOTER
+       ========================================================================== */
+    footer {
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--border-soft);
+      padding: 4rem 0;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-weight: 500;
+    }
+
+    .social-links a:hover {
+      opacity: 0.5;
+    }
+
+    /* ==========================================================================
+       10. RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+       ========================================================================== */
+    
+    /* TABLETS (Under 1024px) */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        gap: 2.5rem;
+      }
+      
+      .hero-image-container {
+        height: 420px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .ceremony-interactive {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .ceremony-display {
+        height: 380px;
+      }
+
+      .contact-card-container {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding: 3rem;
+      }
+    }
+
+    /* MOBILE & SMALL TABLETS (Under 768px) */
+    @media (max-width: 768px) {
+      /* Navigation Switch */
+      .desktop-nav {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      /* Padding Adjustments */
+      .hero {
+        padding-top: 120px;
+        padding-bottom: 40px;
+        min-height: auto;
+      }
+
+      .about-section,
+      .ceremony-section,
+      .branches-section,
+      .gallery-section,
+      .contact-section {
+        padding: 4rem 0;
+      }
+
+      /* Hero Mobile */
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .hero-image-container {
+        height: 350px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      /* Stats Mobile */
+      .stats-row {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+      }
+
+      /* Ceremony Mobile Step Animation Override */
+      .step-card.active {
+        transform: translateY(-4px);
+      }
+
+      .ceremony-display {
+        height: 300px;
+      }
+
+      /* Branches Mobile */
+      .branches-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .branch-card {
+        padding: 1.75rem;
+      }
+
+      .search-filter-box {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .search-input {
+        width: 100%;
+      }
+
+      .filter-buttons-wrapper {
+        width: 100%;
+        display: flex;
+      }
+
+      .filter-btn {
+        flex: 1;
+        text-align: center;
+      }
+
+      /* Gallery Mobile */
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .gallery-item {
+        aspect-ratio: 4/3;
+      }
+
+      .gallery-item img {
+        filter: grayscale(0%);
+      }
+
+      /* Contact Mobile */
+      .contact-card-container {
+        padding: 2rem 1.5rem;
+      }
+
+      /* Footer Mobile */
+      .footer-grid {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCROLL PROGRESS INDICATOR -->
+  <div id="scroll-progress"></div>
+
+  <!-- ---------------- HEADER ---------------- -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">Kaldi's coffee</a>
+      
+      <!-- Desktop Links -->
+      <nav class="desktop-nav">
+        <a href="#about">Heritage</a>
+        <a href="#ceremony">Ritual</a>
+        <a href="#branches">Branches</a>
+        <a href="#gallery">Atmosphere</a>
+        <a href="#contact">Hospitality</a>
+      </nav>
+
+      <!-- Hamburger Button for Mobile/Tablet -->
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav" id="mobile-menu">
+    <a href="#about" onclick="closeMobileMenu()">Heritage</a>
+    <a href="#ceremony" onclick="closeMobileMenu()">Ritual</a>
+    <a href="#branches" onclick="closeMobileMenu()">Branches</a>
+    <a href="#gallery" onclick="closeMobileMenu()">Atmosphere</a>
+    <a href="#contact" onclick="closeMobileMenu()">Hospitality</a>
+  </div>
+
+  <!-- ---------------- HERO ---------------- -->
+  <section class="hero container">
+    <div class="hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Est. 2004 — Addis Ababa</span>
+        <h1 class="hero-title">Creating memorable experiences with every sip.</h1>
+        <p class="hero-desc">Serving Ethiopia with exceptional coffee, warm hospitality, and timeless craftsmanship for over two decades.</p>
+        <a href="#branches" class="btn">Explore Branches &rarr;</a>
+      </div>
+
+      <!-- Coffee Frame with Interactive Hover Steam Canvas Effect -->
+      <div class="hero-image-container reveal" id="hero-frame">
+        <canvas id="steam-canvas"></canvas>
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=1400&auto=format&fit=crop" alt="Freshly Brewed Ethiopian Coffee">
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- HERITAGE / ABOUT ---------------- -->
+  <section id="about" class="about-section">
+    <div class="container about-grid">
+      <div class="about-heading reveal">
+        <span class="eyebrow">Our Legacy</span>
+        <h2>Rooted in the birthplace of coffee.</h2>
+      </div>
+
+      <div class="about-text reveal">
+        <p>Founded in 2004, Kaldi’s Coffee emerged from a singular conviction: to honor Ethiopia’s centuries-old coffee heritage while establishing modern sanctuaries of connection and conversation.</p>
+        <p>What began as a single house in Addis Ababa has grown into 38+ locations across Ethiopia. Every detail reflects our commitment to purity, craftsmanship, and authentic Ethiopian warmth.</p>
+
+        <div class="stats-row">
+          <div>
+            <div class="stat-number">2004</div>
+            <div class="stat-label">Founded</div>
+          </div>
+          <div>
+            <div class="stat-number">38+</div>
+            <div class="stat-label">Sanctuaries</div>
+          </div>
+          <div>
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Arabica</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- ETHIOPIAN CEREMONY ---------------- -->
+  <section id="ceremony" class="ceremony-section">
+    <div class="container">
+      <div class="ceremony-header reveal">
+        <span class="eyebrow">Interactive Ritual</span>
+        <h2>The Three Rounds of Connection</h2>
+        <p style="margin-top: 1rem; opacity: 0.8;">In Ethiopian culture, coffee is never rushed. Explore the traditional three-pour ceremony that defines our hospitality.</p>
+      </div>
+
+      <div class="ceremony-interactive">
+        <div class="ceremony-steps reveal">
+          <div class="step-card active" onclick="setCeremonyStep(0)">
+            <div class="step-number">First Round</div>
+            <h3>Abol (አቦል)</h3>
+            <p>The first, strongest pour from the traditional clay <i>Jebena</i>. Dedicated to deep contemplation and honor.</p>
+          </div>
+
+          <div class="step-card" onclick="setCeremonyStep(1)">
+            <div class="step-number">Second Round</div>
+            <h3>Tona (ቶና)</h3>
+            <p>Water is added to the grounds for a second brew. The conversation flows freely as spirits awaken.</p>
+          </div>
+
+          <div class="step-card" onclick="setCeremonyStep(2)">
+            <div class="step-number">Third Round</div>
+            <h3>Baraka (በረካ)</h3>
+            <p>The final, gentlest brew. Translates to 'Blessing'—a token of peace for every guest before departure.</p>
+          </div>
+        </div>
+
+        <div class="ceremony-display reveal">
+          <img id="ceremony-img-0" class="ceremony-img active" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1200&auto=format&fit=crop" alt="Abol Brew">
+          <img id="ceremony-img-1" class="ceremony-img" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=1200&auto=format&fit=crop" alt="Tona Conversation">
+          <img id="ceremony-img-2" class="ceremony-img" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1200&auto=format&fit=crop" alt="Baraka Blessing">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- BRANCH FINDER ---------------- -->
+  <section id="branches" class="branches-section">
+    <div class="container">
+      <div class="branches-header reveal">
+        <div>
+          <span class="eyebrow">Locations</span>
+          <h2>Visit Our Sanctuaries</h2>
+        </div>
+
+        <div class="search-filter-box">
+          <input type="text" id="branch-input" class="search-input" placeholder="Search neighborhood or city..." onkeyup="filterBranches()">
+          <div class="filter-buttons-wrapper">
+            <button class="filter-btn active" onclick="filterCity('ALL', this)">All</button>
+            <button class="filter-btn" onclick="filterCity('Addis Ababa', this)">Addis Ababa</button>
+            <button class="filter-btn" onclick="filterCity('Hawassa', this)">Hawassa</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="branches-grid reveal" id="branches-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- ATMOSPHERE GALLERY ---------------- -->
+  <section id="gallery" class="gallery-section container">
+    <div class="reveal">
+      <span class="eyebrow">Atmosphere</span>
+      <h2>Spaces Built for Stillness</h2>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1200&auto=format&fit=crop" alt="Kaldi's Cafe Interior">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop" alt="Morning Light">
+      </div>
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=1200&auto=format&fit=crop" alt="Artisan Craftsmanship">
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- DIRECT HOSPITALITY CONTACT ---------------- -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-card-container reveal">
+        <div>
+          <span class="eyebrow">Direct Line</span>
+          <h2>Hospitality Concierge</h2>
+          <p style="margin-top: 1rem; opacity: 0.8; line-height: 1.7;">
+            We do not use generic contact forms. For private reservations, event inquiries, or direct feedback, connect with our guest concierge team instantly.
+          </p>
+
+          <div class="hq-badge">
+            <p style="font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;">Headquarters</p>
+            <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 0.25rem;">Bole Road, Opposite Cameroon St, Addis Ababa</p>
+          </div>
+        </div>
+
+        <div class="contact-direct-info">
+          <div class="direct-link-item">
+            <span>Direct Phone Call</span>
+            <a href="tel:+251116610000">+251 11 661 0000</a>
+          </div>
+
+          <div class="direct-link-item">
+            <span>Guest Relations Email</span>
+            <a href="mailto:info@kaldiscoffee.com">info@kaldiscoffee.com</a>
+          </div>
+
+          <div class="direct-link-item">
+            <span>Opening Hours</span>
+            <p style="font-family: var(--font-serif); font-size: 1.3rem;">6:30 AM — 10:00 PM Daily</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------- FOOTER ---------------- -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="logo">Kaldi's</div>
+        <p style="font-size: 0.75rem; opacity: 0.5; margin-top: 0.5rem;">© <span id="year"></span> Kaldi's Coffee Ethiopia. All rights reserved.</p>
+      </div>
+
+      <div class="social-links">
+        <a href="#" target="_blank">Instagram</a>
+        <a href="#" target="_blank">Facebook</a>
+        <a href="#" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+     11. JAVASCRIPT
+     ========================================================================== -->
+  <script>
+    /* --- DATA STRUCTURES --- */
+    const branches = [
+      { name: "Bole Medhanialem", city: "Addis Ababa", address: "Adjacent to Medhanialem Cathedral", hours: "6:30 AM - 10:00 PM", phone: "+251 11 661 0000" },
+      { name: "Sarbet", city: "Addis Ababa", address: "Opposite South Africa Embassy", hours: "7:00 AM - 9:30 PM", phone: "+251 11 372 0000" },
+      { name: "Kazanchis", city: "Addis Ababa", address: "Near UNECA Compound", hours: "6:30 AM - 9:00 PM", phone: "+251 11 550 0000" },
+      { name: "Hawassa Lakeside", city: "Hawassa", address: "Lake Road, Central Promenade", hours: "7:00 AM - 10:00 PM", phone: "+251 46 220 0000" }
+    ];
+
+    let currentCityFilter = 'ALL';
+
+    /* --- MOBILE MENU NAVIGATION --- */
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    hamburgerBtn.addEventListener('click', () => {
+      hamburgerBtn.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.classList.toggle('menu-open');
+    });
+
+    function closeMobileMenu() {
+      hamburgerBtn.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.classList.remove('menu-open');
+    }
+
+    /* --- BRANCH FINDER LOGIC --- */
+    function renderBranches(data) {
+      const container = document.getElementById('branches-container');
+      container.innerHTML = data.map(b => `
+        <div class="branch-card">
+          <div>
+            <div class="branch-meta">
+              <h3>${b.name}</h3>
+              <span class="branch-tag">${b.city}</span>
+            </div>
+            <div class="branch-info">
+              <p>📍 ${b.address}</p>
+              <p>🕒 ${b.hours}</p>
+              <p>📞 ${b.phone}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterBranches() {
+      const query = document.getElementById('branch-input').value.toLowerCase();
+      const filtered = branches.filter(b => {
+        const matchesQuery = b.name.toLowerCase().includes(query) || b.address.toLowerCase().includes(query);
+        const matchesCity = currentCityFilter === 'ALL' || b.city === currentCityFilter;
+        return matchesQuery && matchesCity;
+      });
+      renderBranches(filtered);
+    }
+
+    function filterCity(city, element) {
+      currentCityFilter = city;
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      element.classList.add('active');
+      filterBranches();
+    }
+
+    /* --- COFFEE CEREMONY STEP SWITCHER --- */
+    function setCeremonyStep(index) {
+      document.querySelectorAll('.step-card').forEach((card, i) => {
+        card.classList.toggle('active', i === index);
+      });
+      document.querySelectorAll('.ceremony-img').forEach((img, i) => {
+        img.classList.toggle('active', i === index);
+      });
+    }
+
+    /* --- SCROLL REVEAL OBSERVER --- */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    /* --- SCROLL PROGRESS CALCULATOR --- */
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById("scroll-progress").style.width = scrolled + "%";
+    });
+
+    /* --- CANVAS COFFEE STEAM EFFECT --- */
+    function initSteamEffect() {
+      const canvas = document.getElementById('steam-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      class Particle {
+        constructor() {
+          this.x = canvas.width * 0.5 + (Math.random() * 60 - 30);
+          this.y = canvas.height * 0.7;
+          this.size = Math.random() * 20 + 10;
+          this.speedY = Math.random() * 0.8 + 0.4;
+          this.opacity = Math.random() * 0.2 + 0.1;
+        }
+        update() {
+          this.y -= this.speedY;
+          this.size += 0.15;
+          this.opacity -= 0.0015;
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(247, 244, 239, ${Math.max(this.opacity, 0)})`;
+          ctx.fill();
+        }
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (particles.length < 20) {
+          particles.push(new Particle());
+        }
+        particles.forEach((p, index) => {
+          p.update();
+          p.draw();
+          if (p.opacity <= 0) particles.splice(index, 1);
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    /* --- INITIALIZATION --- */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBranches(branches);
+      document.getElementById('year').textContent = new Date().getFullYear();
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+      initSteamEffect();
+    });
+  </script>
+</body>
+</html>
